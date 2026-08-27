@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>Prompt 百宝箱 - 设置</title>
+<link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="wrap">
+    <h1>💡 Prompt 百宝箱 · 设置</h1>
+
+    <section class="card">
+      <h2>触发方式</h2>
+      <div class="row">
+        <div>
+          <div class="row-title">悬浮球</div>
+          <div class="row-desc">在网页右下角显示一个可拖动的悬浮球，点击即可打开 Prompt 选择面板</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="opt-floating" /><span class="slider"></span></label>
+      </div>
+      <div class="row">
+        <div>
+          <div class="row-title">斜杠命令菜单</div>
+          <div class="row-desc">在任意输入框中输入触发字符即可弹出搜索菜单，支持键盘上下选择</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="opt-slash" /><span class="slider"></span></label>
+      </div>
+      <div class="row">
+        <div>
+          <div class="row-title">触发字符</div>
+          <div class="row-desc">默认为 "/"，也可以改成其他不常用的符号以避免误触发</div>
+        </div>
+        <input id="opt-trigger" class="mini-input" maxlength="3" />
+      </div>
+      <div class="row-desc" style="margin-top:6px;">快捷键 <kbd>Ctrl/Cmd + Shift + K</kbd> 可随时打开选择面板（可在浏览器扩展快捷键设置中修改）</div>
+    </section>
+
+    <section class="card">
+      <h2>存储与同步</h2>
+      <div class="row">
+        <div>
+          <div class="row-title">使用浏览器账号同步存储</div>
+          <div class="row-desc">开启后 Prompt 数据将保存到 chrome.storage.sync，可在登录同一账号的多台设备间自动同步；受浏览器同步容量限制（约100KB，单条约8KB），Prompt 内容过多或过长时建议保持关闭，使用下方"导出/导入"手动备份即可</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="opt-sync" /><span class="slider"></span></label>
+      </div>
+      <div class="row-desc" id="sync-status"></div>
+    </section>
+
+    <section class="card">
+      <h2>数据备份</h2>
+      <div class="row-desc">导出全部 Prompt 为 JSON 文件保存到本地；也可以从 JSON 文件恢复（合并模式：仅添加本地没有的条目，不会覆盖已有数据）</div>
+      <div class="btn-row">
+        <button id="btn-export" class="btn btn-primary">导出为 JSON</button>
+        <button id="btn-import" class="btn">从 JSON 导入（合并）</button>
+        <button id="btn-import-replace" class="btn btn-danger">从 JSON 导入（覆盖全部）</button>
+      </div>
+      <input type="file" id="file-input" accept="application/json" style="display:none" />
+    </section>
+
+    <section class="card">
+      <h2>全部 Prompt（<span id="total-count">0</span> 条）</h2>
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;">
+        <input id="manage-search" class="text-input" placeholder="搜索…" style="flex:1;margin:0;" />
+        <button id="btn-new" class="btn btn-primary" style="flex-shrink:0;">＋ 新增</button>
+      </div>
+      <div id="manage-list" class="manage-list"></div>
+    </section>
+
+    <!-- 新增/编辑表单 -->
+    <section class="card" id="edit-form-card" style="display:none;">
+      <h2 id="edit-form-title">新增 Prompt</h2>
+      <label class="form-label">标题</label>
+      <input id="ef-title" class="text-input" placeholder="例如：润色改写" />
+      <label class="form-label">内容（可用 {{变量名}} 作为占位符）</label>
+      <textarea id="ef-content" class="text-area" rows="7" placeholder="请输入 Prompt 内容…"></textarea>
+      <label class="form-label">分类</label>
+      <input id="ef-category" class="text-input" list="ef-cat-list" placeholder="例如：写作 / 编程" />
+      <datalist id="ef-cat-list"></datalist>
+      <label class="form-label">标签（逗号分隔）</label>
+      <input id="ef-tags" class="text-input" placeholder="例如：润色, 邮件" />
+      <div class="btn-row" style="margin-top:12px;">
+        <button id="ef-save" class="btn btn-primary">保存</button>
+        <button id="ef-cancel" class="btn">取消</button>
+        <button id="ef-delete" class="btn btn-danger" style="display:none;">删除此条</button>
+      </div>
+    </section>
+
+    <div class="footer">数据仅保存在你的浏览器本地（或你开启的浏览器账号同步中），不会上传到任何第三方服务器。</div>
+  </div>
+
+  <script src="../common/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

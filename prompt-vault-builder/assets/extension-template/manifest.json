@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Prompt 百宝箱 - 常用Prompt快速调用",
+  "version": "1.0.0",
+  "description": "保存你的常用Prompt，在任意网页版大模型对话界面（ChatGPT、Claude、豆包、文心一言、通义千问、Kimi等）一键插入，支持分类标签、变量占位符、斜杠命令快捷触发。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Prompt 百宝箱（点击打开 · 右键→选项 管理）"
+  },
+  "background": {
+    "service_worker": "background/background.js"
+  },
+  "options_page": "options/options.html",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["common/storage.js", "content/inserter.js", "content/picker_ui.js", "content/slash_menu.js", "content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "commands": {
+    "toggle-prompt-picker": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+K",
+        "mac": "Command+Shift+K"
+      },
+      "description": "打开/关闭 Prompt 选择浮层"
+    }
+  }
+}
