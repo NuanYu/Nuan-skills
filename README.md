@@ -47,4 +47,4 @@
 
 适合：记录梦境、将一个奇异画面发展成故事，或需要带有超现实感的写作灵感。
 
-→ [SKILL.md](./dream-story/SKILL.md) · 公众号讲解（待补充）
+→ [SKILL.md](./dream-story/SKILL.md) · [公众号讲解](https://mp.weixin.qq.com/s/i4_raSZltS16t_5KT0oAnQ)
